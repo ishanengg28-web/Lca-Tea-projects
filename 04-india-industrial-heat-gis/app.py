@@ -1,5 +1,6 @@
 import json
 import urllib.request
+from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -12,8 +13,7 @@ st.set_page_config(
 # --- 1. CACHED DATA LOADERS ---
 @st.cache_data
 def load_data():
-    from pathlib import Path
-excel_file = Path(__file__).parent / "India_Industrial_Heat_LCOH.xlsx"
+    excel_file = Path(__file__).parent / "India_Industrial_Heat_LCOH.xlsx"
     df_s = pd.read_excel(excel_file, sheet_name="02_State_LCOH_Model")
     df_c = pd.read_excel(excel_file, sheet_name="03_Cluster_Pins")
 
